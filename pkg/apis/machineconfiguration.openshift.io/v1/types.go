@@ -201,6 +201,10 @@ type MachineConfigSpec struct {
 
 	FIPS       bool   `json:"fips"`
 	KernelType string `json:"kernelType"`
+
+	// Enable a separate mount namespace for Kubernetes and CRI-O mountpoints
+	// +kubebuilder:default:=true
+	SeparateMountNamespace bool `json:"separateMountNamespace"`
 }
 
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
