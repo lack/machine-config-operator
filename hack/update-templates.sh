@@ -51,7 +51,7 @@ UNITS=${SCRIPT_ROOT}/templates/common/_base/units
 
 KUBENS_VENDOR=${SCRIPT_ROOT}/vendor/github.com/containers/kubensmnt/utils/systemd
 echo "Updating templates from vendor/github.com/containers/kubensmnt/utils/systemd..." >&2
-write_service_yaml kubens.service "false" ${KUBENS_VENDOR}/kubens.service ${UNITS}/kubens.service.yaml
+write_service_yaml kubens.service "true" ${KUBENS_VENDOR}/kubens.service ${UNITS}/kubens.service.yaml
 write_dropin_yaml kubelet.service 01-kubens.conf ${KUBENS_VENDOR}/kubens-dropin.conf ${UNITS}/kubelet.service-kubens.yaml
 write_dropin_yaml crio.service 01-kubens.conf ${KUBENS_VENDOR}/kubens-dropin.conf ${UNITS}/crio.service-kubens.yaml
 
